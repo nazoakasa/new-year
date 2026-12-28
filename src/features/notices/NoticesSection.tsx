@@ -4,8 +4,11 @@ import { SectionHeading } from '../../components/common/SectionHeading';
 import { NOTICES_DATA } from '../../data/noticesData';
 
 export function NoticesSection() {
-  // Keep the apology notice open by default so visitors immediately see it
-  const [openIds, setOpenIds] = useState<string[]>(['kingashinnen-apology']);
+  // Keep both notices open by default so visitors immediately see them
+  const [openIds, setOpenIds] = useState<string[]>([
+    'kingashinnen-apology',
+    'akeome-launch',
+  ]);
 
   const toggleNotice = (id: string) => {
     setOpenIds((prev) =>
