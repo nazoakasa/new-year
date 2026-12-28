@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-brush-jp: "Yuji Syuku", "Shippori Mincho", serif;
+  --font-mono-num: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-washi: #FBF8F3;
+  --color-washi-deep: #F3EEE5;
+  --color-sumi: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-hairline: #E2DBD0;
+  --color-vermilion: #991B1B;
+  --color-vermilion-bright: #B91C1C;
+  --color-vermilion-soft: #FEF2F2;
+  --color-brass: #92400E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-jp);
+    background-color: var(--color-washi);
+    color: var(--color-sumi);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-serif-jp {
+  font-family: var(--font-serif-jp);
+}
+
+.font-brush-jp {
+  font-family: var(--font-brush-jp);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+@keyframes omikuji-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-4px, -2px, 0) rotate(-3deg);
+  }
+  30% {
+    transform: translate3d(5px, 1px, 0) rotate(3.5deg);
+  }
+  45% {
+    transform: translate3d(-4px, 2px, 0) rotate(-2.5deg);
+  }
+  60% {
+    transform: translate3d(4px, -2px, 0) rotate(2.5deg);
+  }
+  75% {
+    transform: translate3d(-2px, 1px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes slip-unfold {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-omikuji-shake {
+  animation: omikuji-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+}
+
+.animate-slip-unfold {
+  animation: slip-unfold 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-omikuji-shake,
+  .animate-slip-unfold {
+    animation: none;
+  }
+}
+
+/* Custom hairline focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #991B1B;
+  outline-offset: 2px;
+}
+
+/* Crisp custom scrollbars for history lists */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: #D6CFC4;
+  border-radius: 3px;
+}
+
+/* Subtle paper rule grid for kakizome preview */
+.hanshi-shadow {
+  box-shadow: 0 12px 32px -12px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.05);
+}
+
+/* Avoid text-wrap orphans on headings */
+.text-balance {
+  text-wrap: balance;
+}

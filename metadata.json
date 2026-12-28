@@ -1,0 +1,6 @@
+{
+  "name": "令和九年度新年歓迎非常歓喜世界情報閲覧網新年歓迎道具",
+  "description": "あけましておめでとうの挨拶とともに、おみくじ、2028年カウントダウン、お年玉の贈与税計算ツール、書き初め自動化ツールをまとめた令和九年（丁未）向けの新年道具集。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
