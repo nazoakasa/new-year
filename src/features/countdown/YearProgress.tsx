@@ -42,7 +42,7 @@ export function YearProgress({ snapshot }: YearProgressProps) {
 
         <p className="mt-4 text-xs text-[#57534E] leading-relaxed">
           {snapshot.phase === 'before-2027'
-            ? '現在は2026年の終盤です。2027年元旦を越え、そのまま2028年1月1日0時までの残り時間を表示しています。'
+            ? '2027年（令和九年）はまもなく開幕です。元旦0時から0.0000%より計測が始まります。'
             : snapshot.phase === 'during-2027'
               ? '令和九年（2027年）の歩みを進めながら、令和十年（2028年）元旦までの残りを刻んでいます。'
               : '2028年に到達しました。'}
