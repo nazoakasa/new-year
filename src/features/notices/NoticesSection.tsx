@@ -7,6 +7,7 @@ export function NoticesSection() {
   // Keep both notices open by default so visitors immediately see them
   const [openIds, setOpenIds] = useState<string[]>([
     'kingashinnen-apology',
+    'myname-pen-notice',
     'akeome-launch',
   ]);
 
@@ -32,7 +33,7 @@ export function NoticesSection() {
         <div className="bg-white border border-[#D8D1C6] divide-y divide-[#E2DBD0]">
           {NOTICES_DATA.map((notice) => {
             const isOpen = openIds.includes(notice.id);
-            const isApology = notice.category === 'お詫び';
+            const isApology = notice.category.includes('お詫び');
 
             return (
               <article key={notice.id} className="px-6 sm:px-8">
