@@ -52,10 +52,12 @@ export function GreetingHero({ onNavigate }: GreetingHeroProps) {
                 </p>
               </div>
 
-              <h1 className="font-serif-jp text-[clamp(2.65rem,5vw,4.1rem)] font-extrabold leading-[1.18] tracking-[-0.02em] text-[#1C1917] text-balance">
+              <h1 className="font-serif-jp text-[clamp(2.45rem,4.4vw,3.65rem)] font-extrabold leading-[1.2] tracking-[-0.01em] text-[#1C1917] text-balance">
                 あけまして
                 <br />
                 おめでとう
+                <br />
+                ございます
               </h1>
 
               <p className="mt-6 text-[15px] text-[#57534E] leading-[1.85] max-w-md">

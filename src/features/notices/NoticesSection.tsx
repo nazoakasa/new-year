@@ -8,6 +8,7 @@ export function NoticesSection() {
   const [openIds, setOpenIds] = useState<string[]>([
     'kingashinnen-apology',
     'myname-pen-notice',
+    'postal-code-mistake',
     'akeome-launch',
   ]);
 
