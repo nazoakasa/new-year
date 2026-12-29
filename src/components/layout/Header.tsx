@@ -8,8 +8,8 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: Array<{ id: SectionId; label: string }> = [
-  { id: 'notices', label: 'お知らせ' },
   { id: 'omikuji', label: 'おみくじ' },
+  { id: 'lottery', label: '年賀くじ' },
   { id: 'countdown', label: '2028年' },
   { id: 'gift-tax', label: '贈与税' },
   { id: 'kakizome', label: '書き初め' },

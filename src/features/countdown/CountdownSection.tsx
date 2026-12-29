@@ -15,7 +15,7 @@ export function CountdownSection() {
     >
       <div className="max-w-[1160px] mx-auto px-5 md:px-8">
         <SectionHeading
-          index="02"
+          index="03"
           kicker="時の経過"
           title="2028年までカウントダウン"
           description="新年を迎えたそばから、次の2028年（令和十年）1月1日0時までの残り時間を刻々と計測します。"

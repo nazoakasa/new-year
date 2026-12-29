@@ -72,7 +72,7 @@ export function KakizomeSection() {
     >
       <div className="max-w-[1160px] mx-auto px-5 md:px-8">
         <SectionHeading
-          index="04"
+          index="05"
           kicker="自動清書・動画対応"
           title="書き初め自動化ツール"
           description="お題を自動選定し、筆が半紙を滑って一文字ずつ書き上げ、最後に落款印を押すまでの工程を動画として再生・保存できます。"

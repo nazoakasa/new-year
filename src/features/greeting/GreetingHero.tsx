@@ -14,9 +14,10 @@ const TOOL_INDEX: Array<{
   note: string;
 }> = [
   { id: 'omikuji', num: '01', title: 'おみくじ', note: '大吉から大凶まで運勢を一引き' },
-  { id: 'countdown', num: '02', title: '2028年カウントダウン', note: '令和十年の幕開けまであと何秒' },
-  { id: 'gift-tax', num: '03', title: 'お年玉の贈与税計算', note: '110万円超えに備える厳密試算' },
-  { id: 'kakizome', num: '04', title: '書き初め自動化', note: 'お題生成から落款・保存まで' },
+  { id: 'lottery', num: '02', title: '年賀くじ模擬', note: '1等100万分の1の現実を体験' },
+  { id: 'countdown', num: '03', title: '2028年カウント', note: '令和十年の幕開けまであと何秒' },
+  { id: 'gift-tax', num: '04', title: 'お年玉の贈与税', note: '110万円超えに備える厳密試算' },
+  { id: 'kakizome', num: '05', title: '書き初め自動化', note: '動画再生・落款・保存まで対応' },
 ];
 
 export function GreetingHero({ onNavigate }: GreetingHeroProps) {
@@ -95,8 +96,8 @@ export function GreetingHero({ onNavigate }: GreetingHeroProps) {
           </div>
         </div>
 
-        {/* Full-width 4-column index strip */}
-        <div className="mt-14 pt-8 border-t border-[#E2DBD0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* Full-width 5-column index strip */}
+        <div className="mt-14 pt-8 border-t border-[#E2DBD0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {TOOL_INDEX.map((item) => (
             <button
               key={item.id}

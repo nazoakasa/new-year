@@ -73,7 +73,7 @@ export function GiftTaxSection() {
     >
       <div className="max-w-[1160px] mx-auto px-5 md:px-8">
         <SectionHeading
-          index="03"
+          index="04"
           kicker="税額試算"
           title="お年玉に贈与税が来た場合の計算"
           description="万が一お年玉が年間110万円の基礎控除を超えてしまった時のために、国税庁の暦年課税税率（一般・特例・併用）で税額と手取り額を試算します。"

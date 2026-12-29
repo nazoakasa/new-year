@@ -1,4 +1,11 @@
-export type SectionId = 'greeting' | 'notices' | 'omikuji' | 'countdown' | 'gift-tax' | 'kakizome';
+export type SectionId =
+  | 'greeting'
+  | 'notices'
+  | 'omikuji'
+  | 'lottery'
+  | 'countdown'
+  | 'gift-tax'
+  | 'kakizome';
 
 export type FortuneRank = '大吉' | '中吉' | '小吉' | '吉' | '末吉' | '凶' | '大凶';
 

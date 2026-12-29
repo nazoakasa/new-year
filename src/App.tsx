@@ -5,6 +5,7 @@ import { CountdownSection } from './features/countdown/CountdownSection';
 import { GiftTaxSection } from './features/gift-tax/GiftTaxSection';
 import { GreetingHero } from './features/greeting/GreetingHero';
 import { KakizomeSection } from './features/kakizome/KakizomeSection';
+import { LotterySection } from './features/lottery/LotterySection';
 import { NoticesSection } from './features/notices/NoticesSection';
 import { OmikujiSection } from './features/omikuji/OmikujiSection';
 import { SectionId } from './types';
@@ -35,6 +36,7 @@ export default function App() {
         <GreetingHero onNavigate={scrollToSection} />
         <NoticesSection />
         <OmikujiSection triggerCount={omikujiTrigger} />
+        <LotterySection />
         <CountdownSection />
         <GiftTaxSection />
         <KakizomeSection />

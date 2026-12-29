@@ -57,6 +57,16 @@ export function Footer({ onNavigate }: FooterProps) {
               おみくじ
             </a>
             <a
+              href="#lottery"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('lottery');
+              }}
+              className="hover:text-[#1C1917] whitespace-nowrap"
+            >
+              年賀くじ
+            </a>
+            <a
               href="#countdown"
               onClick={(e) => {
                 e.preventDefault();
