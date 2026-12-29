@@ -4,6 +4,7 @@ import {
   SPECIAL_TAX_BRACKETS,
 } from '../data/taxBrackets';
 import { GiftEntry, GiftTaxResult, TaxBracket, TaxRateCategory } from '../types';
+import { formatManYen } from './formatters';
 
 export function getBracketForAmount(amount: number, category: TaxRateCategory): TaxBracket {
   const table = category === 'special' ? SPECIAL_TAX_BRACKETS : GENERAL_TAX_BRACKETS;
@@ -154,14 +155,14 @@ export function getTaxCommentary(result: GiftTaxResult): TaxCommentary {
     if (gap <= 100_000) {
       return {
         verdict: '惜しい！',
-        detail: `あと${gap.toLocaleString('ja-JP')}円を超えると贈与税デビューでした。紙一重で非課税圏内です。`,
+        detail: `基礎控除110万円まで残り${formatManYen(gap)}。あと${formatManYen(gap)}を超えると課税ラインです。紙一重で非課税圏内です。`,
         tone: 'close',
       };
     }
     if (totalReceived >= 700_000) {
       return {
         verdict: 'あと一歩',
-        detail: `基礎控除110万円まで残り${gap.toLocaleString('ja-JP')}円。油断すると届きそうな気配があります。`,
+        detail: `基礎控除110万円まで残り${formatManYen(gap)}。油断すると届きそうな気配があります。`,
         tone: 'neutral',
       };
     }
@@ -174,17 +175,25 @@ export function getTaxCommentary(result: GiftTaxResult): TaxCommentary {
     }
     return {
       verdict: '余裕',
-      detail: `基礎控除110万円まであと${gap.toLocaleString('ja-JP')}円ほど余裕があります。`,
+      detail: `基礎控除110万円まであと${formatManYen(gap)}ほど余裕があります。`,
       tone: 'neutral',
     };
   }
 
   // Over basic deduction (1,100,000 yen)
   const over = totalReceived - basicDeduction;
+  if (taxableAmount === 0) {
+    return {
+      verdict: 'ギリギリ回避！',
+      detail: `基礎控除を${formatManYen(over)}超えましたが、課税価格の千円未満切捨てにより税額は0円です。`,
+      tone: 'close',
+    };
+  }
+
   if (over <= 150_000) {
     return {
       verdict: '惜しい！',
-      detail: `あと${over.toLocaleString('ja-JP')}円だけ少なければ丸ごと非課税でした。なんとも悔やまれる超過です。`,
+      detail: `あと${formatManYen(over)}だけ少なければ丸ごと非課税でした。なんとも悔やまれる超過です。`,
       tone: 'close',
     };
   }

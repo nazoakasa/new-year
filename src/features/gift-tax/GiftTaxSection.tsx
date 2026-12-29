@@ -168,6 +168,8 @@ export function GiftTaxSection() {
                     <span className="text-[#991B1B] font-medium">
                       課税対象・申告要（翌年2月1日〜3月15日）
                     </span>
+                  ) : result.totalReceived > result.basicDeduction ? (
+                    <span>課税価格が千円未満切捨てで0円のため税額なし</span>
                   ) : (
                     <span>基礎控除額（110万円）以下のため非課税</span>
                   )}
